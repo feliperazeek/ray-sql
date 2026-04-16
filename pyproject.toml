@@ -1,0 +1,47 @@
+[tool.poetry]
+name = "ray-sql"
+version = "0.1.0"
+description = "SQL query layer for Ray Datasets using in-memory DuckDB"
+authors = ["Felipe Oliveira"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/felipead/ray-sql"
+repository = "https://github.com/felipead/ray-sql"
+keywords = ["ray", "sql", "duckdb", "data", "distributed"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+packages = [{include = "ray_sql", from = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+ray = {extras = ["data"], version = ">=2.53.0"}
+duckdb = ">=0.10.0,<2.0.0"
+pyarrow = ">=14.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0.0"
+pytest-cov = ">=5.0.0"
+ruff = ">=0.4.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
